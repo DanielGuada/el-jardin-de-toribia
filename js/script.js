@@ -33,7 +33,7 @@ const productos = [
   {
     nombre: "Ramo de Rosas",
     descripcion: "Disponible en diferentes colores y cantidades, ideal para cada ocasión.",
-    precio: "$400 - $1,200 MXN",
+    precio: "Consulta precio y disponibilidad",
 
     imagenes: [
       "img/rosas-1.jpeg",
@@ -45,7 +45,7 @@ const productos = [
   {
     nombre: "Rubor",
     descripcion: "Ramo floral disponible en dos tamaños, elaborado con una hermosa combinación de rosas, claveles y mini rosas.",
-    precio: "$600 - $740 MXN",
+    precio: "Consulta precio y disponibilidad",
 
     imagenes: [
       "img/rubor-1.jpeg",
@@ -56,7 +56,7 @@ const productos = [
   {
     nombre: "Cariño",
     descripcion: "Arreglo floral con crisantemos y lirios en diferentes colores, complementado con delicados detalles de pintura que le dan un toque único y especial.",
-    precio: "$580 MXN",
+    precio: "Consulta precio y disponibilidad",
 
     imagenes: [
       "img/cariño-1.jpeg"
@@ -65,7 +65,7 @@ const productos = [
   {
     nombre: "Gerberitas",
     descripcion: "Disponible en dos tamaños y diferentes colores, perfecto para regalar una sonrisa y llenar cualquier ocasión de alegría.",
-    precio: "$530 - $900 MXN",
+    precio: "Consulta precio y disponibilidad",
 
     imagenes: [
       "img/gerberas-1.jpeg",
@@ -75,7 +75,7 @@ const productos = [
    {
     nombre: "Ramo Estrella",
     descripcion: "Una combinación de rosas, lirios, astromelias y margaritas, diseñada para llenar de color y alegría cualquier ocasión. Disponible en dos tamaños para elegir el detalle perfecto.",
-    precio: "$580 - $710 MXN",
+    precio: "Consulta precio y disponibilidad",
 
     imagenes: [
       "img/estrella-2.jpeg",
@@ -85,7 +85,7 @@ const productos = [
   {
     nombre: "Bibble",
     descripcion: "Inspirado en el encanto de Bibble. Combina hortensias, claveles, margaritas y mini crisantemos.",
-    precio: "$610 MXN",
+    precio: "Consulta precio y disponibilidad",
 
     imagenes: [
       "img/bibble-1.jpeg",
@@ -98,7 +98,7 @@ const productos = [
  {
     nombre: "Especial-Personalizado",
     descripcion: "Una composición floral preparada especialmente para sorprender.",
-    precio: "Cotizalo",
+    precio: "Consulta precio y disponibilidad",
 
     imagenes: [
       "img/regalo-1.jpeg",
@@ -329,13 +329,6 @@ function crearCarruselImagenes(
  * de forma confiable:
  * - El carrusel avanza solo, automáticamente, cada 2 segundos,
  *   sin necesidad de tocar ni deslizar nada.
- *
- * --- CORRECCIÓN ---
- * Antes, el carrusel dependía solo de "mouseenter"/"mouseleave", que en
- * pantallas táctiles casi nunca se disparan de forma confiable. Por eso
- * en celular las imágenes se quedaban congeladas. Ahora detectamos el
- * tipo de dispositivo con matchMedia('(hover: hover)') y, si no hay
- * cursor real, arrancamos el carrusel de una vez en modo automático.
  */
 
 function configurarCarruselHover(
@@ -497,7 +490,6 @@ function configurarCarruselHover(
 
 
   /*
-   * --- CORRECCIÓN ---
    * ¿Este dispositivo tiene un cursor real (mouse/trackpad)?
    * En celulares y tablets esto da "false", porque el dedo
    * no puede "pasar por encima" como lo hace un cursor.
@@ -631,7 +623,7 @@ function crearTarjetaProducto(
       target="_blank"
       rel="noopener"
     >
-      Consultar por WhatsApp
+      Consulta
     </a>
   `;
 
@@ -665,8 +657,85 @@ function crearTarjetaProducto(
 
 
 /* ==========================================================================
-   7. RENDERIZAR CATÁLOGO
+   7. TARJETA FINAL Y RENDERIZADO DEL CATÁLOGO
    ========================================================================== */
+
+/**
+ * Tarjeta final: invita a pedir un arreglo personalizado.
+ *
+ * Calcula cuántas columnas necesita para rellenar el hueco
+ * de la última fila, tanto en computadora (3 columnas) como
+ * en tablet (2 columnas). En celular (1 columna) el CSS la
+ * deja a ancho completo.
+ *
+ * Para quitarla: borra la línea que la agrega en
+ * renderizarCatalogo().
+ */
+
+function crearTarjetaCTA(
+  totalProductos
+) {
+
+  const resto3 =
+    totalProductos % 3;
+
+  const columnasEscritorio =
+    resto3 === 0 ? 3 : (resto3 === 1 ? 2 : 1);
+
+  const columnasTablet =
+    totalProductos % 2 === 0 ? 2 : 1;
+
+
+  const mensaje =
+    "Hola, El Jardín de Toribia. Me gustaría pedir un arreglo personalizado. ¿Podrían ayudarme?";
+
+
+  const tarjeta =
+    document.createElement("article");
+
+
+  tarjeta.className =
+    "producto-card producto-cta reveal";
+
+
+  tarjeta.style.setProperty(
+    "--cta-span",
+    columnasEscritorio
+  );
+
+  tarjeta.style.setProperty(
+    "--cta-span-tablet",
+    columnasTablet
+  );
+
+
+  tarjeta.innerHTML = `
+    <svg viewBox="0 0 64 64" width="56" height="56" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+      <circle cx="32" cy="32" r="5"/>
+      <ellipse cx="32" cy="16" rx="6" ry="10"/>
+      <ellipse cx="32" cy="48" rx="6" ry="10"/>
+      <ellipse cx="16" cy="32" rx="10" ry="6"/>
+      <ellipse cx="48" cy="32" rx="10" ry="6"/>
+    </svg>
+
+    <h3>¿No encuentras lo que buscas?</h3>
+
+    <p>Cuéntanos tu idea y creamos un arreglo pensado para esa ocasión.</p>
+
+    <a
+      href="${construirLinkWhatsApp(mensaje)}"
+      class="btn btn-whatsapp"
+      target="_blank"
+      rel="noopener"
+    >
+      Escribir por WhatsApp
+    </a>
+  `;
+
+
+  return tarjeta;
+}
+
 
 function renderizarCatalogo() {
 
@@ -683,7 +752,6 @@ function renderizarCatalogo() {
 
   /*
    * Creamos cada producto.
-
    */
 
   productos.forEach(
@@ -700,6 +768,17 @@ function renderizarCatalogo() {
       );
 
     }
+  );
+
+
+  /*
+   * Tarjeta final (llamada a pedir un arreglo personalizado).
+   */
+
+  contenedor.appendChild(
+    crearTarjetaCTA(
+      productos.length
+    )
   );
 
 }

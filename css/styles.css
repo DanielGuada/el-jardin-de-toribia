@@ -405,21 +405,6 @@ button:focus-visible {
 }
 
 
-/* Última fila: centrar las dos tarjetas */
-
-.producto-card:nth-child(7) {
-  grid-column: 1 / 2;
-  justify-self: end;
-  width: calc(100% - 16px);
-}
-
-.producto-card:nth-child(8) {
-  grid-column: 2 / 3;
-  justify-self: start;
-  width: calc(100% - 16px);
-}
-
-
 .producto-card {
   background-color: var(--blanco);
 
@@ -584,6 +569,60 @@ button:focus-visible {
 
 .producto-info .btn {
   width: 100%;
+  padding: 12px 20px;
+  font-size: 0.85rem;
+}
+
+
+/* --------------------------------------------------------------------------
+   TARJETA FINAL (llamada a pedir un arreglo personalizado)
+   --------------------------------------------------------------------------
+   El JS le asigna dos variables según cuántos productos haya:
+   --cta-span         columnas que ocupa en computadora
+   --cta-span-tablet  columnas que ocupa en tablet
+   -------------------------------------------------------------------------- */
+
+.producto-cta {
+  grid-column: span var(--cta-span, 1);
+
+  background-color: var(--verde-suave);
+
+  border: 1px solid rgba(95, 115, 88, 0.25);
+
+  box-shadow: none;
+
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+
+  padding: 40px 28px;
+}
+
+.producto-cta svg {
+  color: var(--verde-principal);
+
+  margin-bottom: 18px;
+}
+
+.producto-cta h3 {
+  margin-bottom: 10px;
+}
+
+.producto-cta p {
+  color: var(--texto);
+
+  font-size: 0.95rem;
+
+  max-width: 32ch;
+
+  margin-bottom: 24px;
+}
+
+.producto-cta .btn {
+  width: 100%;
+  max-width: 320px;
+
   padding: 12px 20px;
   font-size: 0.85rem;
 }
@@ -994,18 +1033,12 @@ button:focus-visible {
 
 
   /*
-   * En 2 columnas, las tarjetas 7 y 8
-   * ya no deben forzarse a media columna.
+   * En 2 columnas, la tarjeta final ocupa las columnas
+   * que calculó el JS para rellenar la última fila.
    */
 
-  .producto-card:nth-child(7),
-  .producto-card:nth-child(8) {
-
-    grid-column: auto;
-
-    justify-self: stretch;
-
-    width: 100%;
+  .catalogo-grid .producto-card.producto-cta {
+    grid-column: span var(--cta-span-tablet, 1);
   }
 
 }
@@ -1137,7 +1170,8 @@ button:focus-visible {
 
 
   /*
-   * En celular el catálogo pasa a una sola columna.
+   * En celular el catálogo pasa a una sola columna
+   * y la tarjeta final ocupa solo esa columna.
    */
 
   .catalogo-grid {
@@ -1145,14 +1179,9 @@ button:focus-visible {
     grid-template-columns: 1fr;
   }
 
-  .producto-card:nth-child(7),
-  .producto-card:nth-child(8) {
+  .catalogo-grid .producto-card.producto-cta {
 
-    grid-column: auto;
-
-    justify-self: stretch;
-
-    width: 100%;
+    grid-column: span 1;
   }
 
 
